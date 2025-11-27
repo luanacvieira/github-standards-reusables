@@ -1,20 +1,30 @@
 name: dotnet-tests
 
 on:
-  workflow_call: # Permite ser chamado por outros workflows
+  workflow_call:           # permite que outros workflows chamem este
     inputs:
       branch:
         required: true
-        type: string
+        type: string      # Exemplo de input, você pode adicionar outros se quiser
 
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - run: dotnet restore
-   #  - run: dotnet build --no-restore --configuration Release
-      - run: dotnet test --no-build --verbosity normal
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      #- name: Build solution
+      #  run: dotnet build --no-restore --configuration Release
+
+      - name: Run tests
+        run: dotnet test --no-build --verbosity normal
