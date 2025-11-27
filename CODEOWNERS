@@ -1,0 +1,8 @@
+# Donos de workflows
+.github/workflows/ @team-ci
+
+# Donos de templates
+templates/ @team-docs
+
+# Donos gerais
+* @team-admin
