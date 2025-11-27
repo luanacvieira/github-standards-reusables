@@ -3,10 +3,12 @@ name: dotnet-tests
 on:
   workflow_call:           # permite que outros workflows chamem este
     inputs:
-      branch:
+      config-path:
         required: true
-        type: string      # Exemplo de input, você pode adicionar outros se quiser
-
+        type: string
+    secrets:
+      personal_access_token:
+        required: true
 jobs:
   test:
     runs-on: ubuntu-latest
