@@ -3,12 +3,14 @@ name: dotnet-tests
 on:
   workflow_call:           # permite que outros workflows chamem este
     inputs:
-      config-path:
-        required: true
+      dotnet-version:
+        required: false
         type: string
-    secrets:
-      personal_access_token:
-        required: true
+        default: '9.0.x'
+      configuration:
+        required: false
+        type: string
+        default: 'Release'
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -20,13 +22,13 @@ jobs:
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: ${{ inputs.dotnet-version }}
 
       - name: Restore dependencies
         run: dotnet restore
 
-      #- name: Build solution
-      #  run: dotnet build --no-restore --configuration Release
+      - name: Build solution
+        run: dotnet build --no-restore --configuration ${{ inputs.configuration }}
 
       - name: Run tests
-        run: dotnet test --no-build --verbosity normal
+        run: dotnet test --no-build --verbosity normal --configuration ${{ inputs.configuration }}
