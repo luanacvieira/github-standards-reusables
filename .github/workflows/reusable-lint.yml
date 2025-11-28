@@ -18,6 +18,11 @@ on:
         required: false
         type: string
         default: 'main'
+      validate-markdown:
+        description: 'Validate Markdown files'
+        required: false
+        type: boolean
+        default: true
 
 jobs:
   lint:
@@ -38,7 +43,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEFAULT_BRANCH: ${{ inputs.default-branch }}
           VALIDATE_ALL_CODEBASE: ${{ inputs.validate-all-codebase }}
-          VALIDATE_MARKDOWN: true
+          VALIDATE_MARKDOWN: ${{ inputs.validate-markdown }}
           VALIDATE_YAML: true
           VALIDATE_JSON: true
           VALIDATE_XML: true
