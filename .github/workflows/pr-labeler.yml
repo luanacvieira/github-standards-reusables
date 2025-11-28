@@ -1,0 +1,32 @@
+name: pr-labeler
+
+on:
+  workflow_call:
+    inputs:
+      config-path:
+        description: 'Path to labeler configuration file'
+        required: false
+        type: string
+        default: '.github/labeler.yml'
+    secrets:
+      token:
+        description: 'GitHub token for labeling'
+        required: false
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Label PRs
+        uses: actions/labeler@v5
+        with:
+          repo-token: ${{ secrets.token || secrets.GITHUB_TOKEN }}
+          configuration-path: ${{ inputs.config-path }}
+          sync-labels: true

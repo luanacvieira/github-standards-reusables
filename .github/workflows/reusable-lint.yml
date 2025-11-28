@@ -1,0 +1,49 @@
+name: reusable-lint
+
+on:
+  workflow_call:
+    inputs:
+      lint-tool:
+        description: 'Linting tool to use'
+        required: false
+        type: string
+        default: 'super-linter'
+      validate-all-codebase:
+        description: 'Validate entire codebase or only changed files'
+        required: false
+        type: boolean
+        default: false
+      default-branch:
+        description: 'Default branch name'
+        required: false
+        type: string
+        default: 'main'
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Super-Linter
+        uses: super-linter/super-linter@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BRANCH: ${{ inputs.default-branch }}
+          VALIDATE_ALL_CODEBASE: ${{ inputs.validate-all-codebase }}
+          VALIDATE_MARKDOWN: true
+          VALIDATE_YAML: true
+          VALIDATE_JSON: true
+          VALIDATE_XML: true
+          VALIDATE_BASH: true
+          VALIDATE_POWERSHELL: true
+          VALIDATE_CSHARP: true
+          VALIDATE_JAVASCRIPT_STANDARD: true
+          VALIDATE_TYPESCRIPT_STANDARD: true

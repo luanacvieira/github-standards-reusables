@@ -1,0 +1,47 @@
+name: security-codeql
+
+on:
+  workflow_call:
+    inputs:
+      languages:
+        description: 'Languages to analyze (JSON array)'
+        required: false
+        type: string
+        default: '["csharp", "javascript"]'
+      queries:
+        description: 'CodeQL query suite'
+        required: false
+        type: string
+        default: 'security-extended'
+
+jobs:
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ${{ fromJSON(inputs.languages) }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          queries: ${{ inputs.queries }}
+
+      - name: Autobuild
+        uses: github/codeql-action/autobuild@v3
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: "/language:${{matrix.language}}"
